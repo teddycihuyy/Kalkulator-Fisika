@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PhysicsCalc Pro - Kalkulator Fisika & Matematika</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@11.11.0/lib/browser/math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚛️ PhysicsCalc Pro</h1>
+      <p>Kalkulator Fisika & Matematika Kompleks</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="kinematika">Kinematika</button>
+      <button class="tab" data-tab="dinamika">Dinamika</button>
+      <button class="tab" data-tab="energi">Energi</button>
+      <button class="tab" data-tab="gelombang">Gelombang</button>
+      <button class="tab" data-tab="listrik">Listrik</button>
+      <button class="tab" data-tab="matematika">Matematika</button>
+    </div>
+
+    <!-- KINEMATIKA -->
+    <div class="calc-box show" id="kinematika">
+      <div class="calc-title">🏃 Kinematika</div>
+      <select class="formula-select" id="kinematikaFormula">
+        <option value="glbb">GLBB - Kecepatan Akhir: v = v₀ + at</option>
+        <option value="jarak">GLBB - Jarak: s = v₀t + ½at²</option>
+        <option value="parabola">Gerak Parabola - Tinggi Maks</option>
+        <option value="jatuh">Jatuh Bebas - Waktu & Kecepatan</option>
+      </select>
+      <div class="formula-info" id="kinematikaInfo">v = v₀ + at</div>
+      <div id="kinematikaInputs"></div>
+      <button class="calc-btn" onclick="calcKinematika()">Hitung</button>
+      <div class="result-box" id="kinematikaResult"></div>
+      <div class="error-box" id="kinematikaError"></div>
+    </div>
+
+    <!-- DINAMIKA -->
+    <div class="calc-box" id="dinamika">
+      <div class="calc-title">💪 Dinamika</div>
+      <select class="formula-select" id="dinamikaFormula">
+        <option value="newton2">Hukum Newton II - F = ma</option>
+        <option value="berat">Gaya Berat - w = mg</option>
+        <option value="gesek">Gaya Gesek - f = μN</option>
+        <option value="momentum">Momentum - p = mv</option>
+        <option value="impuls">Impuls - I = FΔt</option>
+      </select>
+      <div class="formula-info" id="dinamikaInfo">F = m × a</div>
+      <div id="dinamikaInputs"></div>
+      <button class="calc-btn" onclick="calcDinamika()">Hitung</button>
+      <div class="result-box" id="dinamikaResult"></div>
+      <div class="error-box" id="dinamikaError"></div>
+    </div>
+
+    <!-- ENERGI -->
+    <div class="calc-box" id="energi">
+      <div class="calc-title">⚡ Energi & Daya</div>
+      <select class="formula-select" id="energiFormula">
+        <option value="kinetik">Energi Kinetik - Ek = ½mv²</option>
+        <option value="potensial">Energi Potensial - Ep = mgh</option>
+        <option value="mekanik">Energi Mekanik - Em = Ek + Ep</option>
+        <option value="daya">Daya - P = W/t</option>
+        <option value="usaha">Usaha - W = F·s·cosθ</option>
+      </select>
+      <div class="formula-info" id="energiInfo">Ek = ½ × m × v²</div>
+      <div id="energiInputs"></div>
+      <button class="calc-btn" onclick="calcEnergi()">Hitung</button>
+      <div class="result-box" id="energiResult"></div>
+      <div class="error-box" id="energiError"></div>
+    </div>
+
+    <!-- GELOMBANG -->
+    <div class="calc-box" id="gelombang">
+      <div class="calc-title">🌊 Gelombang & Bunyi</div>
+      <select class="formula-select" id="gelombangFormula">
+        <option value="frekuensi">Frekuensi - f = 1/T</option>
+        <option value="cepatrambat">Cepat Rambat - v = λf</option>
+        <option value="periode">Periode - T = 1/f</option>
+        <option value="doppler">Efek Doppler</option>
+      </select>
+      <div class="formula-info" id="gelombangInfo">f = 1 / T</div>
+      <div id="gelombangInputs"></div>
+      <button class="calc-btn" onclick="calcGelombang()">Hitung</button>
+      <div class="result-box" id="gelombangResult"></div>
+      <div class="error-box" id="gelombangError"></div>
+    </div>
+
+    <!-- LISTRIK -->
+    <div class="calc-box" id="listrik">
+      <div class="calc-title">🔌 Listrik & Magnet</div>
+      <select class="formula-select" id="listrikFormula">
+        <option value="ohm">Hukum Ohm - V = IR</option>
+        <option value="daya">Daya Listrik - P = VI</option>
+        <option value="seri">Rangkaian Seri - Rs = R₁+R₂</option>
+        <option value="paralel">Rangkaian Paralel</option>
+        <option value="coulomb">Hukum Coulomb - F = kq₁q₂/r²</option>
+      </select>
+      <div class="formula-info" id="listrikInfo">V = I × R</div>
+      <div id="listrikInputs"></div>
+      <button class="calc-btn" onclick="calcListrik()">Hitung</button>
+      <div class="result-box" id="listrikResult"></div>
+      <div class="error-box" id="listrikError"></div>
+    </div>
+
+    <!-- MATEMATIKA -->
+    <div class="calc-box" id="matematika">
+      <div class="calc-title">📐 Matematika Tingkat Lanjut</div>
+      <select class="formula-select" id="matematikaFormula">
+        <option value="kuadrat">Persamaan Kuadrat - ax²+bx+c=0</option>
+        <option value="trigonometri">Trigonometri - sin, cos, tan</option>
+        <option value="logaritma">Logaritma - log₁₀(x), ln(x)</option>
+        <option value="turunan">Turunan Fungsi Polinom</option>
+        <option value="integral">Integral Tentu Polinom</option>
+      </select>
+      <div class="formula-info" id="matematikaInfo">x = (-b ± √(b²-4ac)) / 2a</div>
+      <div id="matematikaInputs"></div>
+      <button class="calc-btn" onclick="calcMatematika()">Hitung</button>
+      <div class="result-box" id="matematikaResult"></div>
+      <div class="error-box" id="matematikaError"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
